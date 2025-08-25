@@ -1,0 +1,198 @@
+<!--
+Amiira — Portfolio (single-file HTML + CSS + minimal JS)
+Instructions:
+1. Save this file as `index.html` inside your project folder.
+2. Create an `images/` folder and add these image files (or replace names):
+   - portfolio-photo-style.png
+   - portfolio-preview-matching-color.png
+   - library-preview.png
+3. Replace the Formspree action `https://formspree.io/f/YOUR_FORMSPREE_ID` with your real form ID if you want the contact form to send emails.
+4. Deploy on GitHub Pages, Netlify, or Vercel.
+-->
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Amiira — Frontend Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <meta name="description" content="Amiira — Frontend Developer. Portfolio showcasing projects, skills and contact.">
+  <style>
+    :root{
+      --accent:#6c5ce7; /* main color */
+      --bg:#f7f8fb;
+      --text:#222;
+      --muted:#6b7280;
+      --card:#ffffff;
+      --radius:12px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:'Poppins',system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;color:var(--text);background:var(--bg)}
+    header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,0.7);backdrop-filter:blur(6px);border-bottom:1px solid rgba(16,24,40,0.04)}
+    .nav{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:18px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#9b8df8);display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+    nav a{margin-left:18px;color:var(--muted);text-decoration:none;font-weight:600}
+    .cta{background:var(--accent);color:white;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:600}
+
+    .container{max-width:1100px;margin:40px auto;padding:0 20px}
+    .hero{display:grid;grid-template-columns:1fr 480px;gap:36px;align-items:center}
+    .hero h1{font-size:34px;margin:0 0 12px}
+    .hero p{margin:0 0 18px;color:var(--muted);line-height:1.6}
+    .hero .buttons{display:flex;gap:12px}
+    .btn{padding:12px 16px;border-radius:10px;text-decoration:none;font-weight:600}
+    .btn-primary{background:var(--accent);color:white}
+    .btn-outline{border:2px solid var(--accent);color:var(--accent);background:white}
+
+    .showcase{background:var(--card);border-radius:14px;padding:14px;box-shadow:0 6px 20px rgba(16,24,40,0.06)}
+    .showcase img{width:100%;height:auto;border-radius:10px;display:block}
+
+    .section{margin-top:44px}
+    .section h2{color:var(--accent);margin:0 0 18px}
+
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:var(--card);padding:14px;border-radius:12px;box-shadow:0 6px 18px rgba(16,24,40,0.04)}
+    .card img{width:100%;height:150px;object-fit:cover;border-radius:8px}
+    .card h3{margin:10px 0 6px;font-size:18px}
+    .card p{margin:0;color:var(--muted);font-size:14px}
+    .links{margin-top:10px;display:flex;gap:10px}
+    .links a{font-size:13px;color:var(--accent);text-decoration:none;font-weight:600}
+
+    .skills{display:flex;gap:10px;flex-wrap:wrap}
+    .skill{background:#f3f4ff;padding:8px 12px;border-radius:999px;color:var(--accent);font-weight:600}
+
+    .contact-card{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:18px;border-radius:12px;background:linear-gradient(180deg,#fff, #fbfbff);box-shadow:0 8px 24px rgba(16,24,40,0.06)}
+    form{display:flex;flex-direction:column;gap:10px}
+    input,textarea{padding:12px;border-radius:10px;border:1px solid #e6e7f0;font-family:inherit}
+    button[type=submit]{background:var(--accent);color:white;border:none;padding:12px;border-radius:10px;font-weight:700}
+
+    footer{margin-top:50px;padding:30px 0;color:var(--muted);text-align:center}
+
+    /* Responsive */
+    @media (max-width:1000px){
+      .hero{grid-template-columns:1fr}
+      .grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:640px){
+      nav a{display:none}
+      .grid{grid-template-columns:1fr}
+      .contact-card{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <div class="logo">A</div>
+        <div>
+          <div style="font-weight:700">Amiira</div>
+          <div style="font-size:12px;color:var(--muted)">Frontend Developer</div>
+        </div>
+      </div>
+      <div>
+        <nav>
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>Hi, I’m <span style="color:var(--accent)">Amiira hasan omer</span></h1>
+        <p style="font-size: 16px;font-weight: bolder;font font-family: arail;">Frontend Developer|creative desinger|future engineer</p>
+
+        <p>I build clean, responsive websites and UI designs. Below are a few projects I built using HTML, CSS and a little JavaScript.</p>
+        <div class="buttons">
+          <a class="btn btn-primary" href="#projects">See My Work</a>
+          <a class="btn btn-outline" href="cv.pdf" download>Download CV</a>
+        </div>
+
+        <div class="section" id="skills">
+          <h2>Skills</h2>
+          <div class="skills">
+            <div class="skill">HTML</div>
+            <div class="skill">CSS</div>
+            <div class="skill">JavaScript</div>
+            <div class="skill">UI Design</div>
+            <div class="skill">Photoshop</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="showcase">
+        <img src="download.jpeg" alt="Portfolio preview">
+      </aside>
+    </section>
+
+    <section class="section" id="projects">
+      <h2>Projects</h2>
+      <div class="grid">
+        <article class="card">
+          <img src="images.jpeg" alt="Portfolio Project">
+          <h3>Portfolio Website</h3>
+          <p>My personal portfolio built with semantic HTML and responsive CSS.</p>
+          <div class="links"><a href="#">Live</a><a href="#">Code</a></div>
+        </article>
+
+        <article class="card">
+          <img src="images (1).jpeg" alt="Library UI">
+          <h3>Library Design</h3>
+          <p>A UI concept for an online library system—search, categories and bookshelf.</p>
+          <div class="links"><a href="#">Preview</a></div>
+        </article>
+
+        <article class="card">
+          <img src="images (2).jpeg" alt="Other Project">
+          <h3>Design Mockups</h3>
+          <p>Several UI mockups and visual design experiments.</p>
+          <div class="links"><a href="#">Preview</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <h2>Contact</h2>
+      <div class="contact-card">
+        <div>
+          <h3>Get in touch</h3>
+          <p style="color:var(--muted)">Email: <a href="mailto:amiira@gmail.com">amiira@gmail.com</a></p>
+          <p style="color:var(--muted)">Phone: +252 4064766</p>
+          <p style="color:var(--muted)">Hargeisa, Somaliland</p>
+        </div>
+        <form action="https://formspree.io/f/YOUR_FORMSPREE_ID" method="POST">
+          <input name="name" type="text" placeholder="Your name" required>
+          <input name="email" type="email" placeholder="Your email" required>
+          <textarea name="message" rows="5" placeholder="Your message" required></textarea>
+          <button type="submit">Send Message</button>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      © 2025 Amiira hasan omer — Built with ❤️
+    </footer>
+  </main>
+
+  <script>
+    // small enhancement: smooth scroll for anchors
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const target = a.getAttribute('href');
+        if(target.startsWith('#')){
+          e.preventDefault();
+          const el = document.querySelector(target);
+          if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+        }
+      });
+    });
+  </script>
+</body>
+</html>
